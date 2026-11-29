@@ -66,7 +66,7 @@ export async function fetchTitledPlayerIndex(
     try {
       requests++
       res = await transport.fetch(`https://api.chess.com/pub/titled/${title}`, { headers, signal: signal ?? null })
-    } catch (e) {
+    } catch {
       failedTitles.push(title)
       done++
       onProgress?.(done, total)
