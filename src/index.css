@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+/* Dark-first palette. Green accent is "inspired by" the chess-site look but is
+   not a copy of any logo or brand asset. */
+@theme {
+  --color-bg: #17191c;
+  --color-surface: #22252a;
+  --color-elevated: #292d33;
+  --color-line: #363b43;
+  --color-accent: #81b64c;
+  --color-accent-hover: #93c75d;
+  --color-win: #81b64c;
+  --color-loss: #e2625a;
+  --color-draw: #9aa1ab;
+  --color-fg: #f1f3f5;
+  --color-muted: #a3aab4;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

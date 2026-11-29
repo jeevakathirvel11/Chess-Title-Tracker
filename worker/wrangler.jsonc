@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lichess-titled-games-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-01",
+  "vars": {
+    // Exact origins only (scheme + host [+ port]); no paths, no wildcards.
+    // A GitHub Pages site's origin is https://<owner>.github.io (without the repo path).
+    // REPLACE YOUR-GITHUB-USERNAME before deploying.
+    "ALLOWED_ORIGINS": "http://localhost:5173,http://127.0.0.1:5173,https://YOUR-GITHUB-USERNAME.github.io",
+    // Optional: shown in the User-Agent sent to Lichess, e.g. your repository URL.
+    "PROJECT_URL": ""
+  },
+  // Per-client abuse protection; counters are per Cloudflare location.
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 120, "period": 60 }
+    }
+  ]
+}
