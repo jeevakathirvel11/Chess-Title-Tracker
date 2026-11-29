@@ -34,10 +34,10 @@ describe('initial page', () => {
   it('shows the product name, tagline, one input and a Search button; no board or PGN', () => {
     renderApp(fakeClient().client)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/chess title tracker/i)
-    expect(screen.getByText('Find your games against titled players on Lichess.')).toBeInTheDocument()
+    expect(screen.getByText('Find your games against titled players across Lichess and Chess.com.')).toBeInTheDocument()
     expect(input()).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /^search$/i })).toBeInTheDocument()
-    expect(screen.getByText(/not affiliated with or endorsed by lichess/i)).toBeInTheDocument()
+    expect(screen.getByText(/not affiliated with.*lichess or chess\.com/i)).toBeInTheDocument()
     expect(screen.queryByText(/pgn|chessboard|engine/i)).not.toBeInTheDocument()
   })
 })
@@ -140,7 +140,7 @@ describe('results', () => {
     await screen.findByRole('heading', { name: /games for me/i })
     return user
   }
-  const stat = (label: string) => screen.getByText(label).nextSibling
+  const stat = (label: string) => screen.getAllByText(label)[0]!.nextSibling
 
   it('shows the four statistics and keeps them consistent', async () => {
     await complete()
@@ -152,7 +152,7 @@ describe('results', () => {
 
   it('lists each game newest first with opponent, title, colour, result, time control', async () => {
     await complete()
-    const rows = within(screen.getByRole('table')).getAllByRole('row').slice(1)
+    const rows = within(screen.getAllByRole('table').slice(-1)[0]!).getAllByRole('row').slice(1)
     expect(rows).toHaveLength(3)
     expect(rows[0]).toHaveTextContent(/Magnus/)
     expect(rows[0]).toHaveTextContent(/GM/)
@@ -164,12 +164,12 @@ describe('results', () => {
     expect(rows[1]).toHaveTextContent(/Loss/)
     expect(rows[2]).toHaveTextContent(/Draw/)
     expect(rows[2]).toHaveTextContent('XYZ') // unknown title preserved
-    expect(within(screen.getByRole('table')).getAllByRole('columnheader').length).toBeGreaterThan(5)
+    expect(within(screen.getAllByRole('table').slice(-1)[0]!).getAllByRole('columnheader').length).toBeGreaterThan(5)
   })
 
   it('renders safe external links to the exact Lichess game', async () => {
     await complete()
-    const links = within(screen.getByRole('table')).getAllByRole('link', { name: /view game/i })
+    const links = within(screen.getAllByRole('table').slice(-1)[0]!).getAllByRole('link', { name: /view game/i })
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
       'https://lichess.org/game0001',
       'https://lichess.org/game0002',
@@ -183,7 +183,7 @@ describe('results', () => {
 
   it('filters by opponent, result and title, and clears the filters', async () => {
     const user = await complete()
-    const rowCount = () => within(screen.getByRole('table')).getAllByRole('row').length - 1
+    const rowCount = () => within(screen.getAllByRole('table').slice(-1)[0]!).getAllByRole('row').length - 1
 
     await user.type(screen.getByLabelText('Opponent'), 'magn')
     expect(rowCount()).toBe(1)

@@ -24,11 +24,11 @@ const g = (over: Partial<TitledGame>): TitledGame => ({
 describe('calculateStats', () => {
   it('tallies results and keeps total === wins + losses + draws', () => {
     const stats = calculateStats([g({}), g({ result: 'loss' }), g({ result: 'loss' }), g({ result: 'draw' })])
-    expect(stats).toEqual({ total: 4, wins: 1, losses: 2, draws: 1 })
+    expect(stats).toEqual({ total: 4, wins: 1, losses: 2, draws: 1, byTitle: { GM: { title: 'GM', total: 4, wins: 1, losses: 2, draws: 1, winPercentage: 25 } } })
     expect(stats.total).toBe(stats.wins + stats.losses + stats.draws)
   })
   it('is all zeros for no games', () => {
-    expect(calculateStats([])).toEqual({ total: 0, wins: 0, losses: 0, draws: 0 })
+    expect(calculateStats([])).toEqual({ total: 0, wins: 0, losses: 0, draws: 0, byTitle: {} })
   })
 })
 

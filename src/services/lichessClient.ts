@@ -105,7 +105,7 @@ export function createLichessClient(options: ClientOptions = {}): LichessClient 
     },
 
     async openGameStream(username, signal) {
-      const params = new URLSearchParams({ moves: 'false', tags: 'false', sort: 'dateDesc' })
+      const params = new URLSearchParams({ moves: 'false', tags: 'false', evals: 'false', opening: 'false', division: 'false', sort: 'dateDesc' })
       const url = `${baseUrl}/api/games/user/${encodeURIComponent(username)}?${params}`
       const response = await request(url, 'application/x-ndjson', signal)
       if (!response.ok) {

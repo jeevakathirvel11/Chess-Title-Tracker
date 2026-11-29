@@ -88,11 +88,21 @@ export interface TitledGame {
   variant: string | null
 }
 
+export interface TitleStats {
+  title: string
+  total: number
+  wins: number
+  losses: number
+  draws: number
+  winPercentage: number
+}
+
 export interface Stats {
   total: number
   wins: number
   losses: number
   draws: number
+  byTitle: Record<string, TitleStats>
 }
 
 export type AnalysisPhase =

@@ -23,7 +23,7 @@ describe('analyzeUser: core flow', () => {
       ],
     })
     const r = await run(client)
-    expect(r.stats).toEqual({ total: 4, wins: 2, losses: 1, draws: 1 })
+    expect(r.stats).toEqual({ total: 4, wins: 2, losses: 1, draws: 1, byTitle: expect.any(Object) })
     expect(r.games.map((g) => g.opponentTitle).sort()).toEqual(['GM', 'GM', 'WIM', 'XYZ'])
     expect(r.diagnostics.gamesScanned).toBe(5)
   })
@@ -93,7 +93,7 @@ describe('analyzeUser: core flow', () => {
       ],
     })
     const r = await run(client)
-    expect(r.stats).toEqual({ total: 1, wins: 1, losses: 0, draws: 0 })
+    expect(r.stats).toEqual({ total: 1, wins: 1, losses: 0, draws: 0, byTitle: expect.any(Object) })
     expect(r.diagnostics.excluded).toEqual({ 'aborted-or-no-start': 2, unfinished: 1, 'unknown-result': 2 })
     expect(r.diagnostics.excludedTotal).toBe(5)
   })
@@ -128,7 +128,7 @@ describe('analyzeUser: core flow', () => {
   it('returns zero stats (and no fabricated data) when there are no titled games', async () => {
     const { client } = fakeClient({ user: ME, games: [makeGame({ white: player('Me'), black: player('P'), winner: 'white' })] })
     const r = await run(client)
-    expect(r.stats).toEqual({ total: 0, wins: 0, losses: 0, draws: 0 })
+    expect(r.stats).toEqual({ total: 0, wins: 0, losses: 0, draws: 0, byTitle: {} })
     expect(r.games).toEqual([])
   })
 

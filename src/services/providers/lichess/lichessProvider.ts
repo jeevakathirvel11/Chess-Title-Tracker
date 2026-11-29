@@ -23,8 +23,11 @@ export function createLichessProviderFromClient(client: LichessClient): GameProv
   }
 }
 
-export function createLichessProvider(transport: Transport = createDirectTransport()): GameProvider {
-  const client = createLichessClient({ fetchImpl: (input, init) => transport.fetch(input, init) })
+export function createLichessProvider(transport: Transport = createDirectTransport(), token?: string): GameProvider {
+  const authedTransport: Transport = token
+    ? { fetch: (input, init) => transport.fetch(input, { ...init, headers: { ...(init?.headers as any), Authorization: `Bearer ${token}` } }) }
+    : transport
+  const client = createLichessClient({ fetchImpl: (input, init) => authedTransport.fetch(input, init) })
   return {
     id: 'lichess',
     displayName: 'Lichess',
